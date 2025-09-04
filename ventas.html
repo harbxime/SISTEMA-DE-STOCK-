@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FullStock - Ventas</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="header">
+    <div class="header-info">
+      <h1><i class="fas fa-shopping-cart"></i> FullStock</h1>
+      <p>Sistema de Gestión Comercial - www.fullstock.com</p>
+    </div>
+    <div class="header-status">
+      <p><i class="fas fa-clock"></i> <span id="fecha-hora"></span></p>
+      <p><i class="fas fa-user"></i> Administrador</p>
+    </div>
+  </div>
+
+  <div class="pos-container">
+    <!-- Panel izquierdo - Entrada de datos -->
+    <div class="panel-izquierdo">
+      <div class="entrada-datos">
+        <div class="campo-entrada">
+          <label>CANTIDAD</label>
+          <input type="number" id="cantidad" value="1" min="1" />
+        </div>
+        
+        <div class="campo-entrada">
+          <label>CÓDIGO DE BARRAS</label>
+          <input type="text" id="codigoBarras" placeholder="Escanee o ingrese código" />
+        </div>
+        
+        <button onclick="buscarProducto()" class="btn-buscar">
+          <i class="fas fa-search"></i> Buscar
+        </button>
+      </div>
+
+      <!-- Tabla de productos en venta -->
+      <div class="tabla-productos">
+        <table>
+          <thead>
+            <tr>
+              <th>CODIGO</th>
+              <th>DESCRIPCION</th>
+              <th>CANTIDAD</th>
+              <th>PRECIO</th>
+              <th>SUBTOTAL</th>
+            </tr>
+          </thead>
+          <tbody id="tablaCompra">
+            <!-- Productos se cargan aquí -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Botones de acción -->
+      <div class="botones-accion">
+        <button onclick="abrirConsulta()" class="btn-secundario">
+          <i class="fas fa-search"></i> Consulta
+        </button>
+        <button onclick="abrirConfiguracion()" class="btn-secundario">
+          <i class="fas fa-cog"></i> Config
+        </button>
+        <button onclick="abrirInformacion()" class="btn-secundario">
+          <i class="fas fa-info"></i> Info
+        </button>
+        <button onclick="procesarPago()" class="btn-pago">
+          <i class="fas fa-credit-card"></i> Pago
+        </button>
+        <button onclick="imprimirTicket()" class="btn-secundario">
+          <i class="fas fa-print"></i> Imprimir
+        </button>
+        <button onclick="finalizarVenta()" class="btn-finalizar">
+          <i class="fas fa-check"></i> Finalizar
+        </button>
+      </div>
+    </div>
+
+    <!-- Panel derecho - Información del producto -->
+    <div class="panel-derecho">
+      <div class="producto-info">
+        <h3>PRODUCTO</h3>
+        <div class="imagen-producto">
+          <img id="imagenProducto" src="https://via.placeholder.com/200x300" alt="Producto">
+        </div>
+        <div class="descripcion-producto">
+          <p id="descripcionProducto">Seleccione un producto</p>
+        </div>
+        <div class="precio-producto">
+          <h2>PRECIO $<span id="precioProducto">0.00</span></h2>
+        </div>
+      </div>
+
+      <!-- Totales -->
+      <div class="totales">
+        <div class="total-item">
+          <label>TOTAL</label>
+          <div class="display-total" id="displayTotal">$0.00</div>
+        </div>
+        
+        <div class="total-item">
+          <label>CAMBIO</label>
+          <div class="display-cambio" id="displayCambio">$0.00</div>
+        </div>
+      </div>
+
+      <!-- Opciones de pago -->
+      <div class="opciones-pago">
+        <div class="pago-cliente">
+          <label for="pagoCliente">Pago del cliente: $</label>
+          <input type="number" id="pagoCliente" oninput="calcularCambio()" step="0.01" placeholder="0.00" />
+        </div>
+        
+        <div class="checkbox-ticket">
+          <label><input type="checkbox" id="imprimirTicket"> ¿Imprimir ticket?</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><i class="fas fa-calendar"></i> <span id="fecha-hora-footer"></span> | Estado: <span id="estadoVenta">Venta</span></p>
+  </div>
+
+  <script src="ventas.js"></script>
+</body>
+</html>

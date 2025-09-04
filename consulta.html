@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FullStock - Consulta de Precios</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="header">
+    <div class="header-info">
+      <h1><i class="fas fa-search"></i> Consulta de Precios</h1>
+      <p>FullStock - Sistema de Gestión Comercial</p>
+    </div>
+    <div class="header-status">
+      <p><i class="fas fa-clock"></i> <span id="fecha-hora"></span></p>
+      <p><i class="fas fa-user"></i> Administrador</p>
+    </div>
+  </div>
+
+  <div class="consulta-container">
+    <div class="consulta-panel">
+      <h2><i class="fas fa-search"></i> Consulta de precios</h2>
+      
+      <div class="busqueda-opciones">
+        <div class="opcion-grupo">
+          <label><strong>Buscar por:</strong></label>
+          <div class="radio-group">
+            <label><input type="radio" name="tipoBusqueda" value="codigo" checked> Código</label>
+            <label><input type="radio" name="tipoBusqueda" value="descripcion"> Descripción</label>
+          </div>
+        </div>
+        
+        <div class="opcion-grupo">
+          <label><strong>Adicional:</strong></label>
+          <div class="radio-group">
+            <label><input type="radio" name="tipoFiltro" value="comienza" checked> Comienza con...</label>
+            <label><input type="radio" name="tipoFiltro" value="contiene"> Contiene la Frase</label>
+          </div>
+        </div>
+        
+        <div class="input-busqueda">
+          <input type="text" id="terminoBusqueda" placeholder="Ingrese término de búsqueda..." />
+          <button onclick="buscarProductos()" class="btn-buscar">
+            <i class="fas fa-search"></i> Buscar
+          </button>
+        </div>
+      </div>
+      
+      <div class="botones-accion">
+        <button onclick="terminarConsulta()" class="btn-secundario">
+          <i class="fas fa-times"></i> Terminar
+        </button>
+        <button onclick="venderProducto()" class="btn-primary">
+          <i class="fas fa-shopping-cart"></i> Vender
+        </button>
+      </div>
+    </div>
+
+    <div class="resultados-container">
+      <div class="tabla-resultados">
+        <table>
+          <thead>
+            <tr>
+              <th>CÓDIGO</th>
+              <th>DESCRIPCIÓN</th>
+              <th>PRECIO_VTA</th>
+            </tr>
+          </thead>
+          <tbody id="tablaResultados">
+            <!-- Los resultados se cargarán aquí -->
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="producto-seleccionado">
+        <div class="imagen-producto">
+          <img id="imagenProducto" src="https://via.placeholder.com/150x200" alt="Producto">
+        </div>
+        <div class="info-producto">
+          <h3 id="nombreProducto">Seleccione un producto</h3>
+          <p class="precio" id="precioProducto">$0.00</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="historial-container">
+      <h3><i class="fas fa-history"></i> Historial de Búsquedas</h3>
+      <div class="historial-lista" id="historialLista">
+        <!-- El historial se cargará aquí -->
+      </div>
+      <div class="historial-acciones">
+        <button onclick="limpiarHistorial()" class="btn-secundario">
+          <i class="fas fa-trash"></i> Limpiar Historial
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <button onclick="volverMenu()" class="btn-volver">
+      <i class="fas fa-arrow-left"></i> Volver al Menú
+    </button>
+  </div>
+
+  <script src="consulta.js"></script>
+</body>
+</html> 

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FullStock - Sistema de Gestión</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="login-container">
+    <div class="login-header">
+      <i class="fas fa-store fa-3x"></i>
+      <h1>FullStock</h1>
+      <p>Sistema de Gestión Comercial</p>
+      <p class="version">v2.0 - www.fullstock.com</p>
+    </div>
+    
+    <div class="login-form">
+      <div class="input-group">
+        <i class="fas fa-user"></i>
+        <input type="text" id="usuario" placeholder="Usuario" />
+      </div>
+      
+      <div class="input-group">
+        <i class="fas fa-lock"></i>
+        <input type="password" id="clave" placeholder="Contraseña" />
+      </div>
+      
+      <button onclick="ingresar()" class="btn-primary">
+        <i class="fas fa-sign-in-alt"></i> Ingresar
+      </button>
+      
+      <p id="error" class="mensaje-error"></p>
+    </div>
+
+    <div class="login-footer">
+      <p><i class="fas fa-clock"></i> <span id="fecha-hora"></span></p>
+    </div>
+  </div>
+
+  <script>
+    function actualizarFechaHora() {
+      const ahora = new Date();
+      const fecha = ahora.toLocaleDateString('es-AR');
+      const hora = ahora.toLocaleTimeString('es-AR');
+      document.getElementById('fecha-hora').textContent = `${fecha} ${hora}`;
+    }
+
+    function ingresar() {
+      const usuario = document.getElementById("usuario").value.trim();
+      const clave = document.getElementById("clave").value.trim();
+      const error = document.getElementById("error");
+
+      if (usuario === "admin" && clave === "1234") {
+        error.textContent = "";
+        error.className = "mensaje-exito";
+        error.textContent = "✅ Acceso correcto...";
+        setTimeout(() => {
+          window.location.href = "menu.html";
+        }, 1000);
+      } else {
+        error.textContent = "⚠️ Usuario o clave incorrectos.";
+        error.className = "mensaje-error";
+      }
+    }
+
+    // Actualizar fecha y hora cada segundo
+    actualizarFechaHora();
+    setInterval(actualizarFechaHora, 1000);
+
+    // Permitir login con Enter
+    document.addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') {
+        ingresar();
+      }
+    });
+  </script>
+</body>
+</html>
+
+

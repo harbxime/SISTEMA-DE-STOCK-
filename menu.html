@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FullStock - Menú Principal</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="header">
+    <div class="header-info">
+      <h1><i class="fas fa-store"></i> FullStock</h1>
+      <p>Sistema de Gestión Comercial</p>
+    </div>
+    <div class="header-status">
+      <p><i class="fas fa-clock"></i> <span id="fecha-hora"></span></p>
+      <p><i class="fas fa-user"></i> Administrador</p>
+    </div>
+  </div>
+
+  <div class="menu-container">
+    <div class="menu-grid">
+      <div class="menu-card" onclick="irAVentas()">
+        <i class="fas fa-shopping-cart fa-3x"></i>
+        <h3>Ventas</h3>
+        <p>Gestión de ventas y facturación</p>
+      </div>
+      
+      <div class="menu-card" onclick="irAStock()">
+        <i class="fas fa-boxes fa-3x"></i>
+        <h3>Gestión de Stock</h3>
+        <p>Administrar productos e inventario</p>
+      </div>
+      
+      <div class="menu-card" onclick="irAConsulta()">
+        <i class="fas fa-search fa-3x"></i>
+        <h3>Consulta de Precios</h3>
+        <p>Buscar productos y precios</p>
+      </div>
+      
+      <div class="menu-card" onclick="irAProveedores()">
+        <i class="fas fa-truck fa-3x"></i>
+        <h3>Proveedores</h3>
+        <p>Gestión de proveedores</p>
+      </div>
+      
+      <div class="menu-card" onclick="irAReportes()">
+        <i class="fas fa-chart-bar fa-3x"></i>
+        <h3>Reportes</h3>
+        <p>Informes y estadísticas</p>
+      </div>
+      
+      <div class="menu-card" onclick="irAConfiguracion()">
+        <i class="fas fa-cog fa-3x"></i>
+        <h3>Configuración</h3>
+        <p>Ajustes del sistema</p>
+      </div>
+      
+      <div class="menu-card" onclick="cerrarSesion()">
+        <i class="fas fa-sign-out-alt fa-3x"></i>
+        <h3>Cerrar Sesión</h3>
+        <p>Salir del sistema</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>FullStock v2.0 - www.fullstock.com</p>
+  </div>
+
+  <script>
+    function actualizarFechaHora() {
+      const ahora = new Date();
+      const fecha = ahora.toLocaleDateString('es-AR');
+      const hora = ahora.toLocaleTimeString('es-AR');
+      document.getElementById('fecha-hora').textContent = `${fecha} ${hora}`;
+    }
+
+    function irAVentas() {
+      window.location.href = "ventas.html";
+    }
+
+    function irAStock() {
+      window.location.href = "stock.html";
+    }
+
+    function irAConsulta() {
+      window.location.href = "consulta.html";
+    }
+
+    function irAProveedores() {
+      window.location.href = "proveedores.html";
+    }
+
+    function irAReportes() {
+      window.location.href = "reportes.html";
+    }
+
+    function irAConfiguracion() {
+      window.location.href = "configuracion.html";
+    }
+
+    function cerrarSesion() {
+      if (confirm("¿Estás seguro que deseas cerrar sesión?")) {
+        window.location.href = "index.html";
+      }
+    }
+
+    // Actualizar fecha y hora cada segundo
+    actualizarFechaHora();
+    setInterval(actualizarFechaHora, 1000);
+  </script>
+</body>
+</html>
